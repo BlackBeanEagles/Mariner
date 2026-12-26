@@ -1,16 +1,16 @@
-# Implementation progress | 26 December 2026
+# MARINER AI • CV-1 implementation record
 
-| Work | Status | Evidence |
+26 December 2026. Active copy is in the Codex outputs folder. Older Desktop copy remains unchanged.
+
+| Task | Status | Execution and evidence |
 |---|---|---|
-| Environment | COMPLETED | nvidia-smi -L identified the RTX 4060 Laptop GPU. Earlier Python 3.12 test used torch 2.5.1+cu121, torchvision 0.20.1+cu121 and Ultralytics 8.3.226. YOLOv8n on a blank GPU input returned zero boxes with class 8 boat selected. This was a runtime check only. |
-| MODD v1 | BLOCKED | curl and python -m src.acquire timed out. The 271-byte search response was excluded. RSKD subsequently permitted MODD2. |
-| MODD2 inspection tools | IN PROGRESS | src/modd2.py, src/inspect_modd2.py, tests/test_modd2.py and inspect.cmd. Python -m unittest discover -s tests -v passed 5 tests with temporary generated data. Tests include 24 paired fixtures across 4 synthetic sequences and a separate run with 2 deliberate faults. |
-| Official data | BLOCKED | python -m src.modd2 repeatedly returned Windows DNS error 11001 for both ZIPs. Shell networking is disabled. Browser launch failed twice. python -m src.inspect_modd2 stopped with missing raw archives. Retry inspect.cmd with network access. |
-| Phase 1 validation | BLOCKED | Verify the real schema, temporal sampling, coordinate origin, errors, statistics and 20 overlays. No real frames measured. |
-| Phase 2 | NOT STARTED | Convert only after real visual review. Verify both partitions, class mapping and label round trips. |
-| Phase 3 | NOT STARTED | Evaluate baseline, run a pilot and train twice from the same pretrained weights. |
-| Phase 4 | NOT STARTED | Evaluate held-out sets, CPU latency and five genuine failures. |
+| Runtime | COMPLETED | python -m src.runtime confirmed CUDA 12.1, PyTorch 2.5.1 and RTX 4060 Laptop GPU. Created .yolo/Ultralytics inside the project after the default fallback denied writes. |
+| Acquisition | COMPLETED | Original MODD timed out. RSKD permitted MODD2. Earlier network restrictions were lifted for this run. The raw video transfer was too slow and stopped. python -m src.fetch retrieved matching rectified annotations and central directory. Expanded the ZIP tail after the first 2.2 MB missed part of the directory. python -m src.sample downloaded selected left JPEGs by range and validated CRC. Cached replay matched 504 SHA-256 values. |
+| Audit | COMPLETED | python -m src.audit indexed 11,703 label files, matched 11,675 image IDs and decoded 504 selected images. Reviewed both grids. See reports/dataset_report.md. The real release stores XYWH, so the previous provisional raw-data parser was superseded. |
+| Preparation | COMPLETED | python -m src.prepare and python -m src.check validated 816 boxes and six Ultralytics loaders. Verified YOLO preview and manifests. python -m unittest discover -s tests -v passed 13 tests. |
+| Baseline | COMPLETED | python -m src.benchmark coco_baseline plus src.evaluate.analyse measured 72 CPU predictions. Frozen class 8 matched 10 boxes at confidence 0.25. |
+| Pilot | COMPLETED | python -m src.train pilot took 42.49 s. Box loss 1.83 to 1.42 in three epochs. No OOM. Estimated four minutes per full run. |
+| Full training | IN PROGRESS | python -m src.train split_b then split_a. Separate processes, identical base weights. |
+| Evaluation | NOT STARTED | Pending both selected checkpoints. |
 
-The original project was moved to Desktop/Noob/RSDK. Work continued in a writable copy under outputs/MARINER-AI. No public uploads or submission actions occurred.
-
-Launcher test: LOCALAPPDATA missed the existing interpreter. Switched to USERPROFILE and confirmed inspect.cmd launches Python and stops on DNS failure.
+All training console logs remain in data/*.log locally. Versioned training CSVs and configuration snapshots are collected by src.evidence. No deployment work or public uploads.

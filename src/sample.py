@@ -1,8 +1,9 @@
 """Sample 18 uniformly spaced left frames per sequence in six temporal triplets."""
-import copy
+import struct
+import zlib
 from pathlib import Path
 import numpy as np
-from .fetch import DIR, GT, VIDEO, SIZE, ZipFile, cf, get, io
+from .fetch import DIR, GT, VIDEO, SIZE, ZipFile, cf, get
 
 
 def members():
@@ -29,16 +30,16 @@ def save(info):
     dest.parent.mkdir(exist_ok=True)
     off=info.header_offset+SIZE-(DIR/VIDEO).stat().st_size
     block=get(VIDEO,off,off+info.compress_size+512,SIZE)
-    item=copy.copy(info)
-    item.header_offset=0
-    item._end_offset=len(block)
-    with ZipFile(DIR/VIDEO) as z:
-        original=z.fp
-        try:
-            z.fp=io.BytesIO(block)
-            data=z.read(item)
-        finally:
-            z.fp=original
+    # ZIP local header ends in two uint16 lengths for the name and extra data.
+    if block[:4]!=b'PK\x03\x04' or info.compress_type!=8 or info.flag_bits:
+        raise ValueError("Unexpected ZIP format")
+    name_length,extra=struct.unpack_from('<HH',block,26)
+    if block[30:30+name_length].decode('ascii')!=info.filename:
+        raise ValueError("ZIP member mismatch")
+    begin=30+name_length+extra
+    data=zlib.decompress(block[begin:begin+info.compress_size],-15)
+    if len(data)!=info.file_size or zlib.crc32(data)!=info.CRC:
+        raise ValueError(info.filename)
     dest.write_bytes(data)
 
 
