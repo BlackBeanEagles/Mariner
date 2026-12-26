@@ -1,0 +1,26 @@
+{
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700HX",
+  "threads": 8,
+  "warmup": 5,
+  "batch": 1,
+  "torch": "2.5.1+cu121",
+  "classes": [
+    0
+  ],
+  "imgsz": 640,
+  "rect": false,
+  "device": "cpu",
+  "conf": 0.001,
+  "iou": 0.7,
+  "max_det": 100,
+  "verbose": false,
+  "half": false,
+  "onnxruntime": "1.25.1",
+  "provider": [
+    "CPUExecutionProvider"
+  ],
+  "repeats": 4,
+  "interop": 1,
+  "manifest_sha256": "8db27462dbf9d022b6a33fb260ffd893a0c2b25fe08c140630f83a1b7c21a129",
+  "ort_intra_op_spinning": false
+}

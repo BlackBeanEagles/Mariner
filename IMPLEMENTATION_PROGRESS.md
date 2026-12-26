@@ -16,3 +16,7 @@
 Additional checks completed with python -m src.evidence, src.diagnostics, src.gallery split_b and src.review. Compared saved configurations, weights, prediction IDs, and SHA-256 values. Verified five captioned examples in the local review. All four notebooks passed nbformat validation. The optional COCO package was installed under the scratch workspace for this independent check.
 
 All training console logs remain in data/*.log locally. Versioned training CSVs and configuration snapshots are collected by src.evidence. No deployment work or public uploads.
+
+## Phase 5 · COMPLETED
+
+Verified the Phase 4 source hash. ONNX Runtime 1.25.1 was installed. ONNX 1.17.0 was added to the scratch Python path alongside pycocotools. Ran python -m src.export_b, src.compare_b and src.compare_metrics. The fixed FP32 opset 17 graph passed full ONNX checks. Four alternating passes gave mean latencies of 69.46 ms PyTorch and 30.11 ms ONNX Runtime. Both outputs matched COCO scoring at 44.62% AP50 and 22.93% AP50–95. All 71 operating-point detections paired. The 17-test suite and Ruff checks passed. See reports/phase5 for predictions, per-frame times, settings, hashes and the comparison. No API, UI or Docker changes.

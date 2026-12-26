@@ -1,18 +1,19 @@
 # MARINER AI • Marine obstacle detection
 
-**Phase 1–4 results.** We used [MODD2](https://data.vicos.si/borja/viamaro/index.html) from ViCoS under the updated RSKD CV-1 instructions. The experiment uses 504 rectified left-camera frames from all 28 sequences. Class 0 covers every labeled obstacle.
+**Phase 1–5 results.** We used [MODD2](https://data.vicos.si/borja/viamaro/index.html) from ViCoS under the updated RSKD CV-1 instructions. The experiment uses 504 rectified left-camera frames from all 28 sequences. Class 0 covers every labeled obstacle.
 
 | Model | Split | mAP50 | CPU ms/frame |
 |---|---|---:|---:|
-| YOLOv8n | **B · unseen sequences** | **44.62%** | **56.91** |
+| YOLOv8n · PyTorch | **B · unseen sequences** | **44.62%** | **69.46** |
+| YOLOv8n · ONNX Runtime | B · unseen sequences | 44.62% | 30.11 |
 | YOLOv8n | A · random frames | 60.35% | 59.61 |
 | COCO boat only | B · unseen sequences | 13.14% | 63.76 |
 
-Measured on an Intel Core i7-13700HX. Split B is the estimate to report for new clips. With a confidence cutoff of 0.25, it found only 46 of 121 test obstacles. Treat it as an experimental detector. The main risk is missing small objects near the horizon.
+Measured on an Intel Core i7-13700HX. The paired Phase 5 benchmark shows a **2.31× speedup** with ONNX Runtime. A and COCO timings are from Phase 4, where the single-pass PyTorch B timing was 56.91 ms. See the [comparison and graph contract](reports/phase5/comparison.md) for timing differences. Split B is the estimate to report for new clips. With a confidence cutoff of 0.25, it found only 46 of 121 test obstacles. Treat it as an experimental detector. The main risk is missing small objects near the horizon.
 
 [Evaluation](reports/evaluation_report.md) · [Local visual review](reports/review.html) · [Reproduction commands](REPRODUCE.md) · [Manifests](manifests) · [Progress](IMPLEMENTATION_PROGRESS.md)
 
-The selected local checkpoint is `runs/split_b/weights/best.pt`. Both 18-epoch runs used the same YOLOv8n initialization and settings. Training took under four minutes per run on an RTX 4060 Laptop GPU. CPU timing covers a decoded image through output boxes. The deployment phases remain separate.
+The selected local checkpoint is `runs/split_b/weights/best.pt`. Both 18-epoch runs used the same YOLOv8n initialization and settings. Training took under four minutes per run on an RTX 4060 Laptop GPU. CPU timing covers a decoded image through output boxes. The exported FP32 model is `runs/split_b/weights/best.onnx`. Application and deployment work remain separate.
 
 ## Five Split B failures
 

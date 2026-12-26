@@ -59,3 +59,16 @@ The benchmark writes new timings and detections. To audit the saved predictions 
 The three experiments share FP32 PyTorch inference with square letterboxing to 640, BGR to RGB conversion and division by 255. The prediction output uses native xyxy pixels. CPU timings include Python call overhead and converting detections into lists, excluding decoding, visualization and disk I/O. For future ONNX comparison reuse manifests/split_b_test.csv in order, reports/split_b/inference.json, and the exact best checkpoint fingerprint in reports/checkpoint_hashes.json.
 
 Images, weights and raw data stay out of Git. Only the locally supplied output includes weights and diagnostic images. The notebooks are optional viewers. All measured results originate from scripts.
+
+## Phase 5 · Split B ONNX export and paired CPU comparison
+
+Use the pinned dependencies in requirements.txt and the same trained best.pt. Source and test image hashes must match the recorded evidence. Back up any existing graph and Phase 5 evidence before rerunning if you need the previous timings. Run from the project root.
+
+```powershell
+python -m src.export_b
+python -m src.compare_b
+python -m src.compare_metrics
+python -m unittest discover -s tests -v
+```
+
+The first command exports and validates the selected model. The second runs CPU-only measurements and writes predictions. The third rescores saved predictions and cross-checks pycocotools. With a source-only clone, run the third step alone to audit saved outputs. The [report](reports/phase5/comparison.md) describes the original measurement. Timing is machine dependent. Export metadata can change the graph hash on re-export.
