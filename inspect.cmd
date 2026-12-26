@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-set "PY=%LOCALAPPDATA%\Programs\Python\Python312\python.exe"
+set "PY=%USERPROFILE%\AppData\Local\Programs\Python\Python312\python.exe"
 if exist ".venv\Scripts\python.exe" set "PY=%CD%\.venv\Scripts\python.exe"
 if not exist "%PY%" set "PY=python"
 "%PY%" -m src.modd2
@@ -15,3 +15,4 @@ exit /b 0
 echo Inspection stopped. Review the errors above.
 pause
 exit /b 1
+

@@ -12,3 +12,5 @@
 | Phase 4 | NOT STARTED | Evaluate held-out sets, CPU latency and five genuine failures. |
 
 The original project was moved to Desktop/Noob/RSDK. Work continued in a writable copy under outputs/MARINER-AI. No public uploads or submission actions occurred.
+
+Launcher test: LOCALAPPDATA missed the existing interpreter. Switched to USERPROFILE and confirmed inspect.cmd launches Python and stops on DNS failure.
