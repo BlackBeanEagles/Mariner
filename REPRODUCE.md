@@ -51,6 +51,7 @@ python -m src.gallery split_b
 python -m src.gallery coco_baseline
 python -m src.evidence
 python -m src.diagnostics
+python -m src.review
 ```
 
 The benchmark writes new timings and detections. To audit the saved predictions without rerunning inference use only src.evaluate and src.crosscheck. Gallery rendering requires processed JPEGs. The written captions apply to the saved runs, and should be reviewed if retraining changes the errors.

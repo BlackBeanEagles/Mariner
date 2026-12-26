@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Mariner AI | MODD2 evaluation</title><style>
+    body{margin:0;background:#eff4f4;color:#102c36;font:17px/1.55 system-ui}
+    main{max-width:980px;margin:auto;padding:5vw 3vw}article,section{background:white;margin:24px 0;padding:3.4%;break-inside:avoid}
+    h1,h2{line-height:1.1;letter-spacing:-.035em}h1{font-size:clamp(34px,5vw,58px);margin:.3em 0}
+    small{color:#007066;font:600 14px/1.5 monospace}img,table{width:100%}table{border-collapse:collapse}
+    th,td{padding:.65em;text-align:right;border-bottom:1px solid #cedadb}td:first-child,th:first-child{text-align:left}
+    tr:nth-child(2){background:#e5f7f1}p{max-width:78ch}div{overflow:auto}
+    </style><main><small>MARINER AI &nbsp; / &nbsp; CV-1 &nbsp; / &nbsp; MODD2</small>
+    <h1>Detection on unseen sequences</h1>
+    <p>Four held-out clips, 72 frames and 121 labeled obstacles. At confidence 0.25 the sequence model missed 75 targets, including 67 smaller than 1,024 square pixels.</p>
+    <section><div><table><tr><th>Run</th><th>mAP50</th><th>Precision</th><th>Recall</th><th>Misses</th><th>CPU ms</th></tr><tr><td>split_b</td><td>44.62%</td><td>64.79%</td><td>38.02%</td><td>75</td><td>56.91</td></tr><tr><td>split_a</td><td>60.35%</td><td>79.55%</td><td>53.85%</td><td>60</td><td>59.61</td></tr><tr><td>coco_baseline</td><td>13.14%</td><td>83.33%</td><td>8.26%</td><td>111</td><td>63.76</td></tr></table></div><p>COCO uses the same B test images. Split A uses its own random-frame test set. Times are batch-one means on the i7-13700HX.</p>
+    <img src="visualizations/comparison.png" alt="Precision recall, confidence distributions and recall by object size"></section>
+    <h2>Five errors from Split B</h2><p>Each image shows the scene at left and the unmarked and annotated crops at right. Causes are hypotheses. No test labels or thresholds were changed.</p><article><small>01 / 05 &nbsp; · &nbsp; FN &nbsp; · &nbsp;
+        kope67-00-00004500-00005050 / 4819L</small><h2>Localization on a tiny target</h2>
+        <img src="failure_analysis/FN_kope67-00-00004500-00005050_00004819L_6.jpg" alt="Localization on a tiny target"><p>The 8.3 × 8.4 px target is a dark speck. A 0.55 prediction surrounds it too loosely, reaching only 0.442 IoU. At 640 input width the target spans roughly four pixels. Test overlapping horizon crops and compare localization at fixed precision.</p></article><article><small>02 / 05 &nbsp; · &nbsp; FN &nbsp; · &nbsp;
+        kope71-01-00017650-00017825 / 17815L</small><h2>Low confidence against glare</h2>
+        <img src="failure_analysis/FN_kope71-01-00017650-00017825_00017815L_1.jpg" alt="Low confidence against glare"><p>The foreground buoy is detected at 0.82. The 6 × 10 px target behind it sits against a bright waterline. A matching candidate scored 0.158, below 0.25. Add backlit examples and measure the false-positive cost of a lower cutoff on validation only.</p></article><article><small>03 / 05 &nbsp; · &nbsp; FN &nbsp; · &nbsp;
+        kope75-00-00021500-00022160 / 21667L</small><h2>Partial view at the border</h2>
+        <img src="failure_analysis/FN_kope75-00-00021500-00022160_00021667L_0.jpg" alt="Partial view at the border"><p>The 54 × 21 px box touches the left edge. Its low profile merges with the distant shoreline. No retained prediction overlaps it. Train with partially visible examples and audit the border subset separately.</p></article><article><small>04 / 05 &nbsp; · &nbsp; FP &nbsp; · &nbsp;
+        kope81-00-00004330-00004850 / 4372L</small><h2>A possible annotation gap</h2>
+        <img src="failure_analysis/FP_kope81-00-00004330-00004850_00004372L_0.jpg" alt="A possible annotation gap"><p>A 0.66 prediction covers a reddish mark at the waterline in an empty-labeled frame. It counts as a false positive. The crop alone cannot establish whether the mark is a real obstacle. Review adjacent frames before treating it as a hard negative.</p></article><article><small>05 / 05 &nbsp; · &nbsp; FN &nbsp; · &nbsp;
+        kope81-00-00004330-00004850 / 4550L</small><h2>Adjacent targets at different scales</h2>
+        <img src="failure_analysis/FN_kope81-00-00004330-00004850_00004550L_1.jpg" alt="Adjacent targets at different scales"><p>The large green marker is detected at 0.93. The smaller bright spot immediately to its left has no separate match. Its proximity and size may make it blend into the marker. Inspect the pre-NMS candidates and test higher-resolution crops before changing suppression.</p></article><section><h2>Why the random split differs</h2><p>56 of 72 random test frames are within three frames of training data. The three pairs below represent the lower quartile, median and upper quartile of grayscale differences among close pairs.</p><img src="visualizations/neighbors.jpg" alt="Three near-neighbor pairs">
+    <img src="visualizations/areas.png" alt="Test object size comparison"></section></main></html>

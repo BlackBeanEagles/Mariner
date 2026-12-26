@@ -1,25 +1,33 @@
-# MARINER AI | CV-1
+# MARINER AI • Marine obstacle detection
 
-Phase 1 is blocked on downloading [MODD2](https://data.vicos.si/borja/viamaro/index.html). The revised RSKD brief permits this replacement for MODD v1. No benchmark results exist yet.
+**Phase 1–4 results.** We used [MODD2](https://data.vicos.si/borja/viamaro/index.html) from ViCoS under the updated RSKD CV-1 instructions. The experiment uses 504 rectified left-camera frames from all 28 sequences. Class 0 covers every labeled obstacle.
 
-## Inspect the data
+| Model | Split | mAP50 | CPU ms/frame |
+|---|---|---:|---:|
+| YOLOv8n | **B · unseen sequences** | **44.62%** | **56.91** |
+| YOLOv8n | A · random frames | 60.35% | 59.61 |
+| COCO boat only | B · unseen sequences | 13.14% | 63.76 |
 
-Run **inspect.cmd** on Windows with internet access and enough space for both raw ZIPs. It uses the local Python 3.12 installation or a project .venv. For a fresh environment install requirements.txt with Python 3.12, selecting the PyTorch CUDA 12.1 wheels for GPU work. The OpenCV pin is a NumPy 1.x compatible option for fresh installs. The existing machine has 4.12.0.88.
+Measured on an Intel Core i7-13700HX. Split B is the estimate to report for new clips. With a confidence cutoff of 0.25, it found only 46 of 121 test obstacles. Treat it as an experimental detector. The main risk is missing small objects near the horizon.
 
-The equivalent commands from the project root are
+[Evaluation](reports/evaluation_report.md) · [Local visual review](reports/review.html) · [Reproduction commands](REPRODUCE.md) · [Manifests](manifests) · [Progress](IMPLEMENTATION_PROGRESS.md)
 
-```powershell
-python -m unittest discover -s tests -v
-python -m src.modd2
-python -m src.inspect_modd2
-```
+The selected local checkpoint is `runs/split_b/weights/best.pt`. Both 18-epoch runs used the same YOLOv8n initialization and settings. Training took under four minutes per run on an RTX 4060 Laptop GPU. CPU timing covers a decoded image through output boxes. The deployment phases remain separate.
 
-Already downloaded both files? Use the same --folder argument on the last two commands, pointing to their directory. The default is data/original/modd2. The expected raw files are [MODD2_video_data.zip](https://data.vicos.si/borja/modd2_dataset/MODD2_video_data.zip) and [MODD2_annotations_v2.zip](https://data.vicos.si/borja/modd2_dataset/MODD2_annotations_v2.zip). Keep raw and rectified releases separate. Downloads resume when the server supports byte ranges and provides a strong ETag. Checksums record local provenance.
+## Five Split B failures
 
-## Review before conversion
+These examples use original sequence and frame identifiers. Full-resolution images are excluded from Git. The local review includes the annotated scenes and detail crops.
 
-The [authors' paths](https://github.com/bborja/modd/blob/master/get_paths.m) and [visualizer](https://github.com/bborja/modd/blob/master/modd2_visualize_frame.m) guide the expected layout. Use left frames only. Match sequence and original eight-digit frame ID across frames and ground_truth. Raw corner coordinates are displayed directly for diagnosis. Cyan indicates largeobjects and orange smallobjects. These labels describe water-edge relationships and should be kept separate from pixel-area bins.
+1. **kope67-00-00004500-00005050, frame 4819L · FN** — The 8.3 × 8.4 px target is a dark speck. A 0.55 prediction surrounds it too loosely, reaching only 0.442 IoU. At 640 input width the target spans roughly four pixels. Test overlapping horizon crops and compare localization at fixed precision.
 
-Check reports/modd2 for archive inventories, schema, issues, per-frame and per-object CSVs, per-sequence summaries and 20 random previews. The published expectations are 28 sequences and 11,675 stereo pairs. Inspect any mismatches, unusual coordinates, and empty frames. Verify origin and endpoint conventions on the actual files before converting. The stride-three flag is provisional. Review brief appearances and grayscale differences before fixing the sample.
+2. **kope71-01-00017650-00017825, frame 17815L · FN** — The foreground buoy is detected at 0.82. The 6 × 10 px target behind it sits against a bright waterline. A matching candidate scored 0.158, below 0.25. Add backlit examples and measure the false-positive cost of a lower cutoff on validation only.
 
-Keep all dataset images local. For future failure analysis use sequence ID, frame number and caption in the README, with local images for the walkthrough. The comparison will use class 0 obstacle, a frozen COCO boat baseline and independent YOLOv8n initializations for random-frame and sequence splits. Report unseen-sequence results first. The original MODD v1 modules are retained separately.
+3. **kope75-00-00021500-00022160, frame 21667L · FN** — The 54 × 21 px box touches the left edge. Its low profile merges with the distant shoreline. No retained prediction overlaps it. Train with partially visible examples and audit the border subset separately.
+
+4. **kope81-00-00004330-00004850, frame 4372L · FP** — A 0.66 prediction covers a reddish mark at the waterline in an empty-labeled frame. It counts as a false positive. The crop alone cannot establish whether the mark is a real obstacle. Review adjacent frames before treating it as a hard negative.
+
+5. **kope81-00-00004330-00004850, frame 4550L · FN** — The large green marker is detected at 0.93. The smaller bright spot immediately to its left has no separate match. Its proximity and size may make it blend into the marker. Inspect the pre-NMS candidates and test higher-resolution crops before changing suppression.
+
+## Reuse and attribution
+
+The data and annotation conventions come from Bovcon, Mandeljc, Perš and Kristan, *Stereo obstacle detection for unmanned surface vehicles by IMU-assisted semantic segmentation*, Robotics and Autonomous Systems (2018). See the [lab’s MATLAB implementation](https://github.com/bborja/modd) and [Ultralytics YOLOv8](https://docs.ultralytics.com/models/yolov8/). Codex implemented the scripts, ran the experiments and generated the analysis. The verification record includes visual overlays, round-trip checks, sequence checks and a separate pycocotools comparison.

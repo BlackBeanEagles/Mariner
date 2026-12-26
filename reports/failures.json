@@ -1,0 +1,42 @@
+[
+  {
+    "file": "FN_kope67-00-00004500-00005050_00004819L_6.jpg",
+    "title": "Localization on a tiny target",
+    "caption": "The 8.3 × 8.4 px target is a dark speck. A 0.55 prediction surrounds it too loosely, reaching only 0.442 IoU. At 640 input width the target spans roughly four pixels. Test overlapping horizon crops and compare localization at fixed precision.",
+    "sequence": "kope67-00-00004500-00005050",
+    "frame": 4819,
+    "kind": "FN"
+  },
+  {
+    "file": "FN_kope71-01-00017650-00017825_00017815L_1.jpg",
+    "title": "Low confidence against glare",
+    "caption": "The foreground buoy is detected at 0.82. The 6 × 10 px target behind it sits against a bright waterline. A matching candidate scored 0.158, below 0.25. Add backlit examples and measure the false-positive cost of a lower cutoff on validation only.",
+    "sequence": "kope71-01-00017650-00017825",
+    "frame": 17815,
+    "kind": "FN"
+  },
+  {
+    "file": "FN_kope75-00-00021500-00022160_00021667L_0.jpg",
+    "title": "Partial view at the border",
+    "caption": "The 54 × 21 px box touches the left edge. Its low profile merges with the distant shoreline. No retained prediction overlaps it. Train with partially visible examples and audit the border subset separately.",
+    "sequence": "kope75-00-00021500-00022160",
+    "frame": 21667,
+    "kind": "FN"
+  },
+  {
+    "file": "FP_kope81-00-00004330-00004850_00004372L_0.jpg",
+    "title": "A possible annotation gap",
+    "caption": "A 0.66 prediction covers a reddish mark at the waterline in an empty-labeled frame. It counts as a false positive. The crop alone cannot establish whether the mark is a real obstacle. Review adjacent frames before treating it as a hard negative.",
+    "sequence": "kope81-00-00004330-00004850",
+    "frame": 4372,
+    "kind": "FP"
+  },
+  {
+    "file": "FN_kope81-00-00004330-00004850_00004550L_1.jpg",
+    "title": "Adjacent targets at different scales",
+    "caption": "The large green marker is detected at 0.93. The smaller bright spot immediately to its left has no separate match. Its proximity and size may make it blend into the marker. Inspect the pre-NMS candidates and test higher-resolution crops before changing suppression.",
+    "sequence": "kope81-00-00004330-00004850",
+    "frame": 4550,
+    "kind": "FN"
+  }
+]
