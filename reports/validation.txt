@@ -1,0 +1,11 @@
+All hashes, class IDs, row counts, box round trips and partitions passed.
+        id  sequence  obstacles  empty
+a                                     
+test    72        28        130     16
+train  360        28        574     83
+val     72        28        112     17
+        id  sequence  obstacles  empty
+b                                     
+test    72         4        121     20
+train  360        20        599     84
+val     72         4         96     12
