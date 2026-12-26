@@ -1,4 +1,5 @@
 """Compare consecutive frames against the intended stride-three sample."""
+
 from collections import deque
 import cv2
 

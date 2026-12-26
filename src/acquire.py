@@ -1,8 +1,8 @@
 """Fetch the annotated MODD v1 archive and extract without overwriting raw data."""
+
 import argparse
 import hashlib
 import logging
-import shutil
 import tempfile
 import zipfile
 from pathlib import Path, PureWindowsPath
@@ -21,14 +21,21 @@ def validate(archive: zipfile.ZipFile) -> None:
     count = total = 0
     for item in archive.infolist():
         p = PureWindowsPath(item.filename)
-        if p.anchor or '..' in p.parts or ':' in str(p) or p in seen or any(
-                part.endswith((' ', '.')) for part in p.parts):
+        if (
+            p.anchor
+            or ".." in p.parts
+            or ":" in str(p)
+            or p in seen
+            or any(part.endswith((" ", ".")) for part in p.parts)
+        ):
             raise ValueError(f"Unsafe or duplicate entry: {p}")
         seen.add(p)
         total += item.file_size
-        count += p.name.lower() == "gt.mat" and '__MACOSX' not in p.parts
+        count += p.name.lower() == "gt.mat" and "__MACOSX" not in p.parts
     if total > 8 * 1024**3 or count != 12:
-        raise ValueError(f"Unexpected MODD archive: {count} gt.mat files, {total} bytes")
+        raise ValueError(
+            f"Unexpected MODD archive: {count} gt.mat files, {total} bytes"
+        )
 
 
 def acquire(source: Path | None = None) -> Path:
