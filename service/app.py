@@ -12,6 +12,7 @@ import cv2
 import imageio_ffmpeg
 from fastapi import FastAPI, File, HTTPException, Query, Response, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from .detector import Detector, MODEL, FLOOR
@@ -130,6 +131,13 @@ def create_app(model_path=MODEL):
 
     app = FastAPI(title="MARINER AI", version=VERSION, lifespan=lifespan)
     app.add_middleware(UploadLimit)
+
+    web = Path(__file__).resolve().parent / "web"
+    app.mount("/ui", StaticFiles(directory=web), name="ui")
+
+    @app.get("/", include_in_schema=False)
+    def workspace():
+        return FileResponse(web / "index.html", headers={"Cache-Control": "no-cache"})
 
     @app.get("/health")
     def health(response: Response):

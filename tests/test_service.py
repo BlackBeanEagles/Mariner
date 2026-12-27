@@ -71,6 +71,16 @@ class Service(unittest.TestCase):
         cls.client.__enter__()
         cls.addClassCleanup(cls.client.__exit__, None, None, None)
 
+    def test_workspace(self):
+        index = self.client.get("/")
+        self.assertEqual(index.status_code, 200)
+        self.assertIn("Run detection", index.text)
+        for asset in ("app.js", "style.css", "harbor.svg"):
+            response = self.client.get("/ui/" + asset)
+            self.assertEqual(response.status_code, 200)
+            self.assertTrue(response.content)
+        self.assertEqual(self.client.get("/ui/app.py").status_code, 404)
+
     def test_health(self):
         res = self.client.get("/health")
         self.assertEqual(res.status_code, 200)

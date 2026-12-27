@@ -17,7 +17,7 @@ set "PY=.venv-service\Scripts\python.exe"
 "%PY%" -m pip install -r requirements-service.txt
 if errorlevel 1 goto failed
 :run
-echo MARINER AI - Open http://127.0.0.1:8000/docs after startup. Press Ctrl+C to stop.
+echo MARINER AI - Open http://127.0.0.1:8000/ after startup. Press Ctrl+C to stop.
 "%PY%" -m service
 if errorlevel 1 goto failed
 exit /b 0

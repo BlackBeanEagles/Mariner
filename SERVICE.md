@@ -1,6 +1,12 @@
 # MARINER AI • CPU inference service
 
-Use **start-service.cmd** on Windows with Python 3.12. If dependencies are missing, the launcher installs them into .venv-service on first use. Keep the terminal open and visit [interactive API docs](http://127.0.0.1:8000/docs). Press Ctrl+C to stop. The distribution ZIP includes the verified model and service code. Python and dependencies are installed separately. Extract it before running.
+Use **start-service.cmd** on Windows with Python 3.12. If dependencies are missing, the launcher installs them into .venv-service on first use. Keep the terminal open and open [the detection workspace](http://127.0.0.1:8000/). Press Ctrl+C to stop. The distribution ZIP includes the verified model and service code. Python and dependencies are installed separately. Extract it before running.
+
+### Using the workspace
+
+Browse or drop an image or a video up to 20 seconds long. Wait for Model ready, choose a confidence threshold and select **Run detection**. Lower thresholds include weaker predictions. Run again after changing the slider.
+
+Switch between Original and Annotated. For video, pause and scrub through frames to inspect each frame's boxes. Use the JSON tab for the raw response. Download the annotated JPEG or silent MP4 and save the JSON before clearing the file or closing the tab. The artifact URLs inside responses expire after 15 minutes. Files are processed locally with the default launcher. The interface uses bundled assets. Open [API docs](http://127.0.0.1:8000/docs) for direct endpoint testing.
 
 ### Manual setup
 
@@ -50,6 +56,8 @@ Invalid requests return a JSON detail. HTTP 413 indicates a size or duration vio
 ### Verification
 
 Install `httpx==0.28.1` for testing. Run `python -m unittest discover -s tests -p test_service.py -v` for the service tests. In the full project, with the labeled images and Phase 5 predictions present, run `python -m service.verify` against the running service. See reports/phase6/verification.json for the recorded comparison.
+
+For browser integration checks in the full project, install Playwright for Python and Chrome. With the Phase 5 inputs present, run `python -m tests.browser_flow` from the project root if tests is importable, or set `$env:PYTHONPATH="$PWD"` in PowerShell and run `python tests/browser_flow.py`. Keep the resulting screenshots under reports/phase7 private because they contain dataset frames.
 
 The model remains experimental. Its held-out recall was 38.02% at the default threshold. Missed small targets are common.
 

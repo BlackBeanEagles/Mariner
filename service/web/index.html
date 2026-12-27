@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mariner AI · Obstacle detection</title>
+<link rel="stylesheet" href="/ui/style.css"><script defer src="/ui/app.js"></script>
+</head><body>
+<svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></symbol>
+<symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-4 3 2 5-6 4 5"/></symbol>
+<symbol id="film" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4"/></symbol>
+<symbol id="settings" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></symbol>
+<symbol id="scan" viewBox="0 0 24 24"><path d="M3 8V4a1 1 0 0 1 1-1h4m8 0h4a1 1 0 0 1 1 1v4m0 8v4a1 1 0 0 1-1 1h-4m-8 0H4a1 1 0 0 1-1-1v-4M2 12h20"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+<symbol id="cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9z"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 44 42" fill="none" aria-hidden="true"><path d="M3 29 22 3l9 14-8-3-11 15Z" fill="#78e3d3"/><path d="M5 34q10-11 19-8t17-5q-4 12-16 10T5 34Z" fill="#fff"/><path d="M13 39q7-6 15-4t14-4q-4 9-13 8t-16 0Z" fill="#78e3d3"/></svg>Mariner <span>AI</span></div>
+<div class="nav"><span id="health" role="status">Connecting</span><a href="/docs" target="_blank" rel="noopener"><svg><use href="#book"/></svg>API docs</a></div>
+</div></header>
+<main class="wrap">
+<div class="intro"><div><h1>Marine obstacle detection</h1><p>Inspect an image or short video for obstacles on the water.</p></div>
+<span class="model"><svg><use href="#cpu"/></svg>YOLOv8n <i></i> ONNX <i></i> CPU</span></div>
+<div class="workspace">
+<section id="stage" aria-label="Media preview">
+<div id="drop"><div class="cloud"><svg><use href="#upload"/></svg></div>
+<h2>Drop an image or video here</h2><p>or choose a file from your device</p>
+<button id="browse" class="primary">Browse files</button></div>
+<input id="file" hidden type="file" accept="image/jpeg,image/png,image/webp,.mp4,.mov,.avi,.mkv,.webm">
+<div id="viewer" hidden><div id="screen"></div>
+<div id="tools"><span id="filename"></span><div id="compare" hidden><button id="original">Original</button><button id="marked">Annotated</button></div>
+<button id="clear" aria-label="Remove file" title="Remove file">×</button></div></div>
+<div id="loading" hidden><span class="spinner"></span><strong id="activity">Detecting obstacles…</strong></div>
+</section>
+<section class="card controls">
+<h2><svg><use href="#settings"/></svg>Detection settings</h2>
+<div class="options">
+<div class="line"><label for="confidence">Confidence threshold</label><output id="percent" for="confidence">25%</output></div>
+<input type="range" min="1" max="100" value="25" id="confidence" aria-describedby="hint">
+<div class="ends"><span>1%</span><span>100%</span></div>
+<p id="hint">Lower values show more detections and may include false positives.</p>
+<div class="formats">
+<div><svg><use href="#photo"/></svg><span>JPG, PNG, WebP</span><small>16 MiB</small></div>
+<div><svg><use href="#film"/></svg><span>Video up to 20 s</span><small>100 MiB</small></div>
+</div>
+<button class="primary run" id="run" disabled><svg><use href="#scan"/></svg><span>Run detection</span></button>
+</div>
+</section></div>
+<div id="message" hidden role="alert"></div>
+<section class="card results">
+<div class="resultbar"><h2><svg><use href="#list"/></svg>Detection results <span id="count" hidden></span></h2>
+<div class="actions" id="actions" hidden>
+<a id="mediaDownload" download><svg><use href="#download"/></svg><span>Annotated image</span></a>
+<a id="jsonDownload" download><svg><use href="#download"/></svg>JSON</a></div></div>
+<div id="empty"><svg><use href="#scan"/></svg><strong>No results yet</strong><span>Run detection to see obstacle scores and coordinates.</span></div>
+<div id="result" hidden>
+<div class="resultmeta"><span id="summary" aria-live="polite"></span>
+<div class="switch"><button id="tableTab" aria-pressed="true">Boxes</button><button id="jsonTab" aria-pressed="false">JSON</button></div></div>
+<div id="framebar" hidden><label for="frame">Frame</label><input type="range" id="frame" min="0" value="0"><output id="frameNo" for="frame"></output></div>
+<div id="boxes"><p id="none" hidden>No obstacles detected at this threshold.</p><table><thead><tr><th>Obstacle</th><th>Confidence</th><th>X1</th><th>Y1</th><th>X2</th><th>Y2</th></tr></thead><tbody id="rows"></tbody></table></div>
+<pre id="json" hidden></pre></div></section>
+<footer><span>Processed locally on this device</span><span>Experimental model · Small or distant obstacles may be missed.</span></footer>
+</main></body></html>

@@ -28,3 +28,11 @@ Implemented GET /health, POST /detect, POST /detect/video and expiring GET /arti
 Ran a live Uvicorn HTTP comparison on loopback, using the same session for server and client after separate sandbox processes could not connect. The 72 checked image hashes and both score thresholds yielded exact agreement with Phase 5 on 71 and 883 detections respectively. Decoded all six frames of a real test clip and matched all ten detections to independent frame requests. See reports/phase6/verification.json and image_parity.csv.
 
 Fresh PyPI installation stalled. The PyAV attempt was replaced with imageio-ffmpeg. Isolated local testing discovered a Windows OpenCV DLL mismatch. Matched the decoder to the actual loaded OpenCV 5.0.0 and added startup readiness checks. Extracted MARINER-CPU-Service.zip and ran its 9 tests under Python -S with just service and test libraries available, confirming torch was undiscoverable. All passed, including exact 20-second acceptance, 21-second rejection, bad graph, invalid uploads, busy response and temporary media expiry. Ruff checks passed. A separate clean installation with the pinned OpenCV 4.11 headless wheel remains unverified.
+
+## Phase 7 — Local web workspace
+
+FastAPI serves the interface at / and the bundled assets at /ui. The workspace supports uploads, confidence adjustment, original and annotated media, frame inspection, box and JSON views and local downloads. Run start-service.cmd and open http://127.0.0.1:8000/.
+
+All 27 project tests passed. Chrome with the live CPU service passed the image and video flow in tests/browser_flow.py, including threshold changes, preview switching, video seeking, downloads, invalid files and mobile width. Ruff and Node syntax checks passed.
+
+Verified the Split B ONNX SHA-256 and the MARINER-Web.zip archive integrity. All 10 service tests passed from the extracted archive using Python -S and isolated local libraries without PyTorch. The Phase 6 caveat about fresh PyPI installation still applies. Dataset frames and browser test captures stay out of the distribution.

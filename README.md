@@ -1,8 +1,8 @@
 # MARINER AI • Marine obstacle detection
 
-## CPU inference service
+## Local detection workspace
 
-Run **start-service.cmd** on Windows, or install requirements-service.txt and run `python -m service`. Open [the local API docs](http://127.0.0.1:8000/docs) for interactive uploads. The model runs on CPU without Torch. [Service guide](SERVICE.md) · [HTTP verification](reports/phase6/verification.json)
+Run **start-service.cmd** on Windows, or install requirements-service.txt and run `python -m service`. Open [Mariner AI](http://127.0.0.1:8000/) to upload an image or video, adjust confidence, compare previews and download annotated media and JSON. The [API docs](http://127.0.0.1:8000/docs) remain available. The model runs on CPU without Torch. [Service guide](SERVICE.md) · [HTTP verification](reports/phase6/verification.json)
 
 ```powershell
 curl.exe http://127.0.0.1:8000/health
