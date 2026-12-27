@@ -1,6 +1,20 @@
 # MARINER AI • Marine obstacle detection
 
-**Phase 1–5 results.** We used [MODD2](https://data.vicos.si/borja/viamaro/index.html) from ViCoS under the updated RSKD CV-1 instructions. The experiment uses 504 rectified left-camera frames from all 28 sequences. Class 0 covers every labeled obstacle.
+## CPU inference service
+
+Run **start-service.cmd** on Windows, or install requirements-service.txt and run `python -m service`. Open [the local API docs](http://127.0.0.1:8000/docs) for interactive uploads. The model runs on CPU without Torch. [Service guide](SERVICE.md) · [HTTP verification](reports/phase6/verification.json)
+
+```powershell
+curl.exe http://127.0.0.1:8000/health
+curl.exe -i -F "file=@photo.jpg" "http://127.0.0.1:8000/detect?confidence=0.25"
+curl.exe -F "file=@clip.mp4" http://127.0.0.1:8000/detect/video
+```
+
+The image response is a list of boxes with a temporary JPEG link in X-Annotated-URL. The video response includes every frame's boxes and an annotated MP4 link. Clips can run up to 20 seconds. Temporary URLs expire after 15 minutes. See SERVICE.md for first-run model placement.
+
+## Experiment results
+
+ We used [MODD2](https://data.vicos.si/borja/viamaro/index.html) from ViCoS under the updated RSKD CV-1 instructions. The experiment uses 504 rectified left-camera frames from all 28 sequences. Class 0 covers every labeled obstacle.
 
 | Model | Split | mAP50 | CPU ms/frame |
 |---|---|---:|---:|

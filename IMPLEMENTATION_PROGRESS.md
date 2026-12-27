@@ -20,3 +20,11 @@ All training console logs remain in data/*.log locally. Versioned training CSVs 
 ## Phase 5 · COMPLETED
 
 Verified the Phase 4 source hash. ONNX Runtime 1.25.1 was installed. ONNX 1.17.0 was added to the scratch Python path alongside pycocotools. Ran python -m src.export_b, src.compare_b and src.compare_metrics. The fixed FP32 opset 17 graph passed full ONNX checks. Four alternating passes gave mean latencies of 69.46 ms PyTorch and 30.11 ms ONNX Runtime. Both outputs matched COCO scoring at 44.62% AP50 and 22.93% AP50–95. All 71 operating-point detections paired. The 17-test suite and Ruff checks passed. See reports/phase5 for predictions, per-frame times, settings, hashes and the comparison. No API, UI or Docker changes.
+
+## Phase 6 · COMPLETED
+
+Implemented GET /health, POST /detect, POST /detect/video and expiring GET /artifacts/{name} in service/. The local launcher runs a single CPU worker. The annotated MP4 uses bundled FFmpeg and constant-rate output without audio. No UI or deployment stack changes.
+
+Ran a live Uvicorn HTTP comparison on loopback, using the same session for server and client after separate sandbox processes could not connect. The 72 checked image hashes and both score thresholds yielded exact agreement with Phase 5 on 71 and 883 detections respectively. Decoded all six frames of a real test clip and matched all ten detections to independent frame requests. See reports/phase6/verification.json and image_parity.csv.
+
+Fresh PyPI installation stalled. The PyAV attempt was replaced with imageio-ffmpeg. Isolated local testing discovered a Windows OpenCV DLL mismatch. Matched the decoder to the actual loaded OpenCV 5.0.0 and added startup readiness checks. Extracted MARINER-CPU-Service.zip and ran its 9 tests under Python -S with just service and test libraries available, confirming torch was undiscoverable. All passed, including exact 20-second acceptance, 21-second rejection, bad graph, invalid uploads, busy response and temporary media expiry. Ruff checks passed. A separate clean installation with the pinned OpenCV 4.11 headless wheel remains unverified.
