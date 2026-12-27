@@ -1,0 +1,21 @@
+services:
+  mariner:
+    build: .
+    image: mariner-ai:1.0.0
+    platform: linux/amd64
+    ports:
+      - "127.0.0.1:${MARINER_PORT:-8000}:8000"
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 2m
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=1g,mode=1777
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

@@ -1,5 +1,16 @@
 # MARINER AI • Marine obstacle detection
 
+## Run with Docker
+
+Extract MARINER-Docker.zip and run **start-docker.cmd** on Windows, or use the commands below in the extracted directory. A source checkout needs the verified model at `runs/split_b/weights/best.onnx`.
+
+```sh
+docker compose up --build -d --wait
+docker compose exec -T mariner python smoke.py
+```
+
+Open [Mariner AI](http://127.0.0.1:8000/). Stop it with `docker compose down`. See [deployment and verification](DEPLOYMENT.md) for port configuration, private server access and rollback. Recreate the private build ZIP with `python package_docker.py`.
+
 ## Local detection workspace
 
 Run **start-service.cmd** on Windows, or install requirements-service.txt and run `python -m service`. Open [Mariner AI](http://127.0.0.1:8000/) to upload an image or video, adjust confidence, compare previews and download annotated media and JSON. The [API docs](http://127.0.0.1:8000/docs) remain available. The model runs on CPU without Torch. [Service guide](SERVICE.md) · [HTTP verification](reports/phase6/verification.json)

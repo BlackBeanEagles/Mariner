@@ -1,6 +1,6 @@
 # MARINER AI • CPU inference service
 
-Use **start-service.cmd** on Windows with Python 3.12. If dependencies are missing, the launcher installs them into .venv-service on first use. Keep the terminal open and open [the detection workspace](http://127.0.0.1:8000/). Press Ctrl+C to stop. The distribution ZIP includes the verified model and service code. Python and dependencies are installed separately. Extract it before running.
+For a containerized installation, follow [DEPLOYMENT.md](DEPLOYMENT.md) if included with your distribution. For native Python, use **start-service.cmd** on Windows with Python 3.12. If dependencies are missing, the launcher installs them into .venv-service on first use. Keep the terminal open and open [the detection workspace](http://127.0.0.1:8000/). Press Ctrl+C to stop. The distribution ZIP includes the verified model and service code. Python and dependencies are installed separately. Extract it before running.
 
 ### Using the workspace
 

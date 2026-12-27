@@ -21,3 +21,5 @@ reports/**/failure_analysis/
 
 .venv-service/
 
+.env
+*.tar

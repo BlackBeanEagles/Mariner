@@ -36,3 +36,11 @@ FastAPI serves the interface at / and the bundled assets at /ui. The workspace s
 All 27 project tests passed. Chrome with the live CPU service passed the image and video flow in tests/browser_flow.py, including threshold changes, preview switching, video seeking, downloads, invalid files and mobile width. Ruff and Node syntax checks passed.
 
 Verified the Split B ONNX SHA-256 and the MARINER-Web.zip archive integrity. All 10 service tests passed from the extracted archive using Python -S and isolated local libraries without PyTorch. The Phase 6 caveat about fresh PyPI installation still applies. Dataset frames and browser test captures stay out of the distribution.
+
+## Phase 8 — Docker packaging
+
+Created the Linux AMD64 Dockerfile, restricted build context, CPU-only Compose service, Windows launcher, HTTP smoke test, private packaging script and deployment guide. The service binds to host loopback by default. The ZIP contains the verified ONNX model and no dataset frames. SHA-256 of MARINER-Docker.zip is c9bd4dfeb040cd2ef7f3b0365d93b20e482153aea14a1bfe8d81840e013bfad0.
+
+Compose rendered the default and alternate port configurations. Pip resolved 22 packages in a binary-only Python 3.12 Linux x86-64 dry run. The versions are recorded in constraints-linux.txt. Ruff and 27 project tests passed. The extracted ZIP passed 10 service tests and smoke.py against a live local Uvicorn worker with isolated Windows dependencies.
+
+Container verification remains pending. Docker Desktop started, but docker compose build was denied access to the Linux engine named pipe in this sandbox. No image build, Linux runtime test, push or public deployment was completed. The launcher builds, waits for readiness and runs smoke.py in the container on a Docker-enabled host.
