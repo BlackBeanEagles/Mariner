@@ -1,4 +1,4 @@
-# Mariner AI deployment
+# Mariner deployment
 
 The distribution is a Docker build context with the Split B ONNX model. Extract it first. Use Docker Engine with Compose v2 or newer, or Docker Desktop in Linux container mode. The target is Linux x86-64. Python package versions for the image are pinned in constraints-linux.txt. The initial build downloads Python, Debian packages and binary wheels. Inference runs on CPU with no host Python or GPU setup.
 
@@ -44,6 +44,6 @@ Run the same commands on a Linux AMD64 host. Compose publishes only on host loop
 
 For shared access, put an authenticated HTTPS reverse proxy on the host in front of 127.0.0.1:8000. Forward all paths at the site root, including /ui and /artifacts. Allow 101 MiB request bodies for multipart overhead, limit request rates and tune timeouts for CPU video processing. The application has no built-in login. Keep one replica and one worker because results and busy state are local to the process. See [API limits](SERVICE.md).
 
-To transfer a verified build to another AMD64 host without rebuilding, use `docker image save -o mariner.tar mariner-ai:1.0.0 nginx:1.28-alpine`. Transfer the archive, gateway.conf, service/web and a copy of compose.yaml with the build key removed and pull_policy set to never. Preserve the relative paths. On the destination run `docker image load -i mariner.tar`, then `docker compose up --no-build --pull never -d --wait` and the full smoke test. Retain a copy of the previous verified archive and Compose file for rollback. Restore both and use `docker compose up --no-build --pull never --force-recreate -d --wait` to roll back and rerun the tests.
+To transfer a verified build to another AMD64 host without rebuilding, use `docker image save -o mariner.tar mariner:1.0.0 nginx:1.28-alpine`. Transfer the archive, gateway.conf, service/web and a copy of compose.yaml with the build key removed and pull_policy set to never. Preserve the relative paths. On the destination run `docker image load -i mariner.tar`, then `docker compose up --no-build --pull never -d --wait` and the full smoke test. Retain a copy of the previous verified archive and Compose file for rollback. Restore both and use `docker compose up --no-build --pull never --force-recreate -d --wait` to roll back and rerun the tests.
 
 The image contains trained weights. Check distribution rights before publishing. The build context excludes dataset frames, notebooks, training checkpoints and local environments. No registry credentials are needed for the local app.

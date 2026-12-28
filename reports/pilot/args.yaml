@@ -1,7 +1,7 @@
 task: detect
 mode: train
-model: C:\Users\hridy\Documents\Codex\2026-12-23\ac\outputs\MARINER-AI\yolov8n.pt
-data: C:\Users\hridy\Documents\Codex\2026-12-23\ac\outputs\MARINER-AI\data\processed\b.yaml
+model: yolov8n.pt
+data: data\processed\b.yaml
 epochs: 3
 time: null
 patience: 0
@@ -12,7 +12,7 @@ save_period: 5
 cache: false
 device: '0'
 workers: 0
-project: C:\Users\hridy\Documents\Codex\2026-12-23\ac\outputs\MARINER-AI\runs
+project: runs
 name: pilot
 exist_ok: false
 pretrained: true
@@ -103,4 +103,4 @@ auto_augment: randaugment
 erasing: 0.4
 cfg: null
 tracker: botsort.yaml
-save_dir: C:\Users\hridy\Documents\Codex\2026-12-23\ac\outputs\MARINER-AI\runs\pilot
+save_dir: runs\pilot

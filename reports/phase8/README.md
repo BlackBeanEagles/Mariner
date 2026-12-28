@@ -2,7 +2,7 @@
 
 The Windows launcher used Docker Engine 29.5.3 in the desktop session. No engine ACL or system security settings were changed. The sandbox still cannot open the Docker named pipe. The host-side tests connected to the published port and did not launch a replacement server.
 
-- Linux AMD64 image `mariner-ai:1.0.0`, container `mariner-ai-mariner-1` healthy on 127.0.0.1:8000.
+- The original Linux AMD64 build was healthy on 127.0.0.1:8000.
 - Image manifest SHA-256 `fad2f560a381aae19e96a98f054a7657922e19af8740963eaed85ab759f3e152`.
 - In-container smoke test passed CPU readiness, model integrity, static assets, JPEG and video inference and decoded output checks.
 - Chrome passed real uploads, confidence changes, empty predictions, original and annotated previews, JSON and media downloads, video frame navigation, mobile width, invalid input and overlength rejection.

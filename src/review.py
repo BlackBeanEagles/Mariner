@@ -31,14 +31,14 @@ def main():
             f"<td>{r.recall:.2%}</td><td>{r.FN}</td><td>{r.mean_ms:.2f}</td></tr>"
         )
     html = """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Mariner AI | MODD2 evaluation</title><style>
+    <title>Mariner | MODD2 evaluation</title><style>
     body{margin:0;background:#eff4f4;color:#102c36;font:17px/1.55 system-ui}
     main{max-width:980px;margin:auto;padding:5vw 3vw}article,section{background:white;margin:24px 0;padding:3.4%;break-inside:avoid}
     h1,h2{line-height:1.1;letter-spacing:-.035em}h1{font-size:clamp(34px,5vw,58px);margin:.3em 0}
     small{color:#007066;font:600 14px/1.5 monospace}img,table{width:100%}table{border-collapse:collapse}
     th,td{padding:.65em;text-align:right;border-bottom:1px solid #cedadb}td:first-child,th:first-child{text-align:left}
     tr:nth-child(2){background:#e5f7f1}p{max-width:78ch}div{overflow:auto}
-    </style><main><small>MARINER AI &nbsp; / &nbsp; CV-1 &nbsp; / &nbsp; MODD2</small>
+    </style><main><small>MARINER &nbsp; / &nbsp; CV-1 &nbsp; / &nbsp; MODD2</small>
     <h1>Detection on unseen sequences</h1>
     <p>Four held-out clips, 72 frames and 121 labeled obstacles. At confidence 0.25 the sequence model missed 75 targets, including 67 smaller than 1,024 square pixels.</p>
     <section><div><table><tr><th>Run</th><th>mAP50</th><th>Precision</th><th>Recall</th><th>Misses</th><th>CPU ms</th></tr>"""

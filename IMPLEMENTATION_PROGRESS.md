@@ -1,6 +1,6 @@
-# MARINER AI • CV-1 implementation record
+# Mariner · CV-1 implementation record
 
-26 December 2026. Active copy is in the Codex outputs folder. Older Desktop copy remains unchanged.
+Snapshot from 26 December 2026.
 
 | Task | Status | Execution and evidence |
 |---|---|---|

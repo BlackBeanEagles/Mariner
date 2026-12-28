@@ -129,7 +129,7 @@ def create_app(model_path=MODEL):
                     await job
                 app.state.detector = None
 
-    app = FastAPI(title="MARINER AI", version=VERSION, lifespan=lifespan)
+    app = FastAPI(title="MARINER", version=VERSION, lifespan=lifespan)
     app.add_middleware(UploadLimit)
 
     web = Path(__file__).resolve().parent / "web"

@@ -1,7 +1,7 @@
 services:
   mariner:
     build: .
-    image: mariner-ai:1.0.0
+    image: mariner:1.0.0
     platform: linux/amd64
     pull_policy: build
     init: true
