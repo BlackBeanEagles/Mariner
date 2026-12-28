@@ -44,3 +44,7 @@ Created the Linux AMD64 Dockerfile, restricted build context, CPU-only Compose s
 Compose rendered the default and alternate port configurations. Pip resolved 22 packages in a binary-only Python 3.12 Linux x86-64 dry run. The versions are recorded in constraints-linux.txt. Ruff and 27 project tests passed. The extracted ZIP passed 10 service tests and smoke.py against a live local Uvicorn worker with isolated Windows dependencies.
 
 Container verification remains pending. Docker Desktop started, but docker compose build was denied access to the Linux engine named pipe in this sandbox. No image build, Linux runtime test, push or public deployment was completed. The launcher builds, waits for readiness and runs smoke.py in the container on a Docker-enabled host.
+
+### Phase 8 verification completed on 28 December 2026
+
+The updated launcher ran in the Windows desktop session with Docker access. The container built and passed its readiness and smoke checks. Host Chrome and API verification ran against the published port. See [Docker verification](reports/phase8/README.md). Direct sandbox pipe access remains restricted. The verified build package MARINER-Docker.zip now includes the verification evidence and has SHA-256 7eea03c3010e23e2467c939964111211b909ad71ff984afdd28a46d0cb1f65d8.

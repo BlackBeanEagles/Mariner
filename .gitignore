@@ -23,3 +23,4 @@ reports/**/failure_analysis/
 
 .env
 *.tar
+mariner-docker.log

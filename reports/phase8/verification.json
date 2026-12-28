@@ -1,0 +1,28 @@
+{
+  "health": {
+    "model": "mariner-yolov8n-split-b",
+    "version": "1.0.0",
+    "ready": true,
+    "provider": "CPUExecutionProvider",
+    "sha256": "e2f0d6d21866658379a0f40754eb65494f2e3eaa5579884b57386f8a8898dca8"
+  },
+  "test_frames": 72,
+  "thresholds": {
+    "0.25": {
+      "boxes": 71,
+      "max_coordinate_error": 0.0,
+      "max_score_error": 0.0
+    },
+    "0.001": {
+      "boxes": 883,
+      "max_coordinate_error": 0.0,
+      "max_score_error": 0.0
+    }
+  },
+  "video": {
+    "decoded_frames": 6,
+    "image_video_boxes_matched": 10,
+    "codec": "H.264",
+    "fps": 6.0
+  }
+}

@@ -4,7 +4,7 @@ The distribution is a Docker build context with the Split B ONNX model. Extract 
 
 ## Start and verify
 
-On Windows, run **start-docker.cmd**. For a terminal on any supported host, open the extracted directory and run
+On Windows, run **start-docker.cmd** in Explorer. It records build and smoke test output in mariner-docker.log next to the launcher. If a restricted shell cannot use the Docker named pipe, run the launcher under the Windows account that started Docker Desktop. For a terminal on any supported host, open the extracted directory and run
 
 ```sh
 docker compose config --quiet
@@ -16,6 +16,15 @@ docker compose ps
 Visit [the workspace](http://127.0.0.1:8000/), [readiness](http://127.0.0.1:8000/health) or [API docs](http://127.0.0.1:8000/docs). If port 8000 is occupied, set `MARINER_PORT=8080` in a file named `.env` next to compose.yaml and use port 8080 in the browser. The container always listens on 8000.
 
 During the build, the model loader checks the graph hash against reports/phase5/export.json and runs a CPU prediction. Docker probes /health every 30 seconds. The full smoke test also checks static assets, generates a JPEG and a three-frame clip, submits both and decodes both annotated downloads. It uses no dataset media. Run it when the worker is free.
+
+### Browser verification from the full checkout
+
+With the local Phase 5 inputs, Chrome and Python test dependencies available, use the following PowerShell commands to exercise the published service. Replace 8000 with the published port if needed. Supplying the port prevents the test from starting its own server.
+
+```powershell
+$env:PYTHONPATH = "$PWD"
+python tests/browser_flow.py --port 8000
+```
 
 ## Operations
 

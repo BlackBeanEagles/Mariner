@@ -1,5 +1,6 @@
 """Exercise the live application in an isolated Chrome profile using local test media."""
 
+import argparse
 import json
 import socket
 import threading
@@ -104,7 +105,30 @@ def exercise(page, tmp):
     )
 
 
-if __name__ == "__main__":
+def run_browser(port):
+    url = f"http://127.0.0.1:{port}/"
+    print(f"Testing {url}", flush=True)
+    with sync_playwright() as p, TemporaryDirectory() as tmp:
+        browser = p.chromium.launch(channel="chrome", headless=True)
+        page = browser.new_page(viewport={"width": 1360, "height": 940})
+        page.goto(url)
+        exercise(page, Path(tmp))
+        browser.close()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--port",
+        type=int,
+        help="Use an existing loopback service on this port without starting a test server.",
+    )
+    args = parser.parse_args()
+    if args.port is not None:
+        if not 1 <= args.port <= 65535:
+            parser.error("Invalid port")
+        run_browser(args.port)
+        return
     sock = socket.socket()
     sock.bind(("127.0.0.1", 0))
     server = uvicorn.Server(uvicorn.Config(app, log_level="warning", access_log=False))
@@ -118,12 +142,11 @@ if __name__ == "__main__":
                 break
             time.sleep(0.1)
         assert server.started
-        with sync_playwright() as p, TemporaryDirectory() as tmp:
-            browser = p.chromium.launch(channel="chrome", headless=True)
-            page = browser.new_page(viewport={"width": 1360, "height": 940})
-            page.goto("http://127.0.0.1:" + str(sock.getsockname()[1]))
-            exercise(page, Path(tmp))
-            browser.close()
+        run_browser(sock.getsockname()[1])
     finally:
         server.should_exit = True
         worker.join(10)
+
+
+if __name__ == "__main__":
+    main()

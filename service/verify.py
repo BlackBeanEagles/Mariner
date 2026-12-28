@@ -27,8 +27,7 @@ def compare(boxes, expected):
     return corners, scores
 
 
-def verify(client):
-    out = Path("reports/phase6")
+def verify(client, out=Path("reports/phase6")):
     out.mkdir(exist_ok=True)
     health = client.get("/health").raise_for_status().json()
     meta = json.loads(Path("reports/phase5/export.json").read_text())
@@ -136,9 +135,11 @@ def verify(client):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--output", type=Path, default=Path("reports/phase6"))
+    args = parser.parse_args()
     with httpx.Client(
-        base_url=f"http://127.0.0.1:{parser.parse_args().port}",
+        base_url=f"http://127.0.0.1:{args.port}",
         timeout=90,
         trust_env=False,
     ) as client:
-        verify(client)
+        verify(client, args.output)
