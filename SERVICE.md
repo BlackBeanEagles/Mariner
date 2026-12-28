@@ -17,7 +17,7 @@ python -m pip install -r requirements-service.txt
 python -m service
 ```
 
-The default bind address is 127.0.0.1. To use a different port run `python -m service --port 8080`. Use one worker. Each process holds its own CPU session, busy status and temporary artifacts. The model is `runs/split_b/weights/best.onnx` and its expected hash is in `reports/phase5/export.json`. A source-only clone needs those files in place. The runtime uses NumPy, OpenCV, ONNX Runtime CPU and the FFmpeg executable packaged by imageio-ffmpeg. It does not load PyTorch or CUDA.
+The default bind address is 127.0.0.1. To use a different port run `python -m service --port 8080`. Use one worker. Each process holds its own CPU session, busy status and temporary artifacts. The model is `runs/split_b/weights/best.onnx` and its expected hash is in `reports/phase5/export.json`. The submitted Git tree includes both files. The runtime uses NumPy, OpenCV, ONNX Runtime CPU and the FFmpeg executable packaged by imageio-ffmpeg. It does not load PyTorch or CUDA.
 
 ### Endpoints
 

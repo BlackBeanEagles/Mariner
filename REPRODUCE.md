@@ -58,7 +58,7 @@ The benchmark writes new timings and detections. To audit the saved predictions 
 
 The three experiments share FP32 PyTorch inference with square letterboxing to 640, BGR to RGB conversion and division by 255. The prediction output uses native xyxy pixels. CPU timings include Python call overhead and converting detections into lists, excluding decoding, visualization and disk I/O. For future ONNX comparison reuse manifests/split_b_test.csv in order, reports/split_b/inference.json, and the exact best checkpoint fingerprint in reports/checkpoint_hashes.json.
 
-Images, weights and raw data stay out of Git. Only the locally supplied output includes weights and diagnostic images. The notebooks are optional viewers. All measured results originate from scripts.
+The repository includes the verified Split B ONNX graph and original synthetic examples. Training checkpoints, dataset frames and diagnostic overlays stay local. The notebooks are optional viewers. All measured results originate from scripts.
 
 ## Phase 5 · Split B ONNX export and paired CPU comparison
 

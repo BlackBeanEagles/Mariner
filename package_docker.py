@@ -17,6 +17,7 @@ def package():
         ".dockerignore",
         "Dockerfile",
         "compose.yaml",
+        "gateway.conf",
         "start-docker.cmd",
         "DEPLOYMENT.md",
         "SERVICE.md",

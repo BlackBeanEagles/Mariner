@@ -3,8 +3,7 @@ services:
     build: .
     image: mariner-ai:1.0.0
     platform: linux/amd64
-    ports:
-      - "127.0.0.1:${MARINER_PORT:-8000}:8000"
+    pull_policy: build
     init: true
     restart: unless-stopped
     stop_grace_period: 2m
@@ -19,3 +18,21 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
+
+  gateway:
+    image: nginx:1.28-alpine
+    depends_on:
+      mariner:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${MARINER_PORT:-8000}:8000"
+    volumes:
+      - ./gateway.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./service/web:/srv/ui:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8000/health"]
+      interval: 15s
+      timeout: 5s
+      start_period: 15s
+      retries: 4
