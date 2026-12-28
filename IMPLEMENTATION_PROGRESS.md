@@ -48,3 +48,9 @@ Container verification remains pending. Docker Desktop started, but docker compo
 ### Phase 8 verification completed on 28 December 2026
 
 The updated launcher ran in the Windows desktop session with Docker access. The container built and passed its readiness and smoke checks. Host Chrome and API verification ran against the published port. See [Docker verification](reports/phase8/README.md). Direct sandbox pipe access remains restricted. The verified build package MARINER-Docker.zip now includes the verification evidence and has SHA-256 7eea03c3010e23e2467c939964111211b909ad71ff984afdd28a46d0cb1f65d8.
+
+## Phase 9 — Submission review
+
+The revised CV-1 brief permits MODD2. The public tree includes only synthetic input media, two metric plots, the CPU graph, source and experiment records. The five held-out errors are cited by original sequence and frame. Their annotated images belong in the private walkthrough.
+
+Added a dedicated Nginx gateway, a checked-in graph, shareable synthetic examples, scaling answers, credits and clean-checkout tests. Run `python -m unittest discover -s tests -p test_release.py` with only Python to audit the splits, failure citations and runtime files. The Phase 8 report covers the original single-container service. To verify the two-service release from a new checkout, run `docker compose up --build -d --wait`, check for X-Mariner-Gateway on /health, run smoke.py and exercise both samples through the published port.
